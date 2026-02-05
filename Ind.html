@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dear Moin</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: rgb(109, 38, 109);
+        }
+        .box {
+            background: rgb(236, 197, 236);
+            padding: 20px;
+            margin: 50px auto;
+            width: 300px;
+            border-radius: 10px;
+        }
+        img {
+            width: 150px;
+        }
+        .btn {
+            padding: 10px 20px;
+            background-color: rgb(109, 38, 109);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        /* Overlay and popup */
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 900;
+        }
+
+        #popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #E6D2F2; /* light purple */
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            max-width: 90%;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        #popup h3 {
+            margin-bottom: 15px;
+            color: rgb(109, 38, 109);
+        }
+
+        #popup p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        #popup button {
+            padding: 10px 20px;
+            background-color: rgb(109, 38, 109);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWRsNXoyNGRmZ3d5aXMzNjJ6M3YxbW9lZnhvdDd0c282aXZ4Mmw5ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/JqK1kph1aSkCEuvAeN/giphy.gif" alt="Care GIF">
+
+        <h3>How are you feeling today?</h3>
+
+        <button class="btn" onclick="showPopup('Glad to hear you are fine 😊 Take care!')">I am fine 😊</button><br><br>
+        <button class="btn" onclick="showPopup('Sorry to hear that 😔 Please rest and get well soon.')">Not feeling well 😔</button>
+    </div>
+
+    <!-- Overlay and popup -->
+    <div id="overlay"></div>
+    <div id="popup">
+        <h3>Dear Moin</h3>
+        <p id="popupMessage"></p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+
+    <script>
+        function showPopup(message) {
+            document.getElementById('popupMessage').innerText = message;
+            document.getElementById('popup').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
